@@ -46,7 +46,7 @@ function renderRules(rules) {
         <div class="rule-name">${escapeHtml(rule.name)}</div>
         <button class="btn-icon" data-delete="${i}" title="Delete rule">🗑</button>
       </div>
-      <div class="rule-meta">${escapeHtml(rule.selector)} · ${rule.type}</div>
+      <div class="rule-meta">${escapeHtml(rule.selector)} · ${escapeHtml(rule.type)}</div>
     </div>
   `).join('');
 
@@ -211,10 +211,10 @@ async function loadHistory() {
     const timeStr = date.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     return `
       <div class="history-item">
-        <div class="history-badge">${item.alertCount}</div>
+        <div class="history-badge">${escapeHtml(item.alertCount)}</div>
         <div class="history-text">
           <div class="history-tool">${escapeHtml(item.toolName)}</div>
-          <div class="history-time">${timeStr}</div>
+          <div class="history-time">${escapeHtml(timeStr)}</div>
         </div>
       </div>
     `;
