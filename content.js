@@ -99,44 +99,63 @@
 
     const toast = document.createElement('div');
     toast.id = 'aw-toast';
-    toast.innerHTML = `
-      <div style="
-        position: fixed;
-        bottom: 24px;
-        right: 24px;
-        z-index: 2147483647;
-        background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 100%);
-        border: 1px solid #ff4444;
-        border-left: 4px solid #ff2222;
-        color: #fff;
-        font-family: 'Segoe UI', system-ui, sans-serif;
-        font-size: 14px;
-        padding: 14px 18px;
-        border-radius: 8px;
-        box-shadow: 0 8px 32px rgba(255,0,0,0.25), 0 2px 8px rgba(0,0,0,0.5);
-        max-width: 320px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        animation: aw-slide-in 0.3s cubic-bezier(0.22,1,0.36,1);
-      ">
-        <span style="font-size: 22px; flex-shrink:0;">🚨</span>
-        <div>
-          <div style="font-weight: 700; color:#ff6666; font-size:13px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px;">AlertWatcher</div>
-          <div>${text}</div>
-        </div>
-        <button onclick="this.closest('#aw-toast').remove()" style="
-          background:none; border:none; color:#888; cursor:pointer;
-          font-size:18px; padding:0 0 0 8px; flex-shrink:0; line-height:1;
-        ">×</button>
-      </div>
-      <style>
-        @keyframes aw-slide-in {
-          from { transform: translateX(110%); opacity: 0; }
-          to   { transform: translateX(0);    opacity: 1; }
-        }
-      </style>
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes aw-slide-in {
+        from { transform: translateX(110%); opacity: 0; }
+        to   { transform: translateX(0);    opacity: 1; }
+      }
     `;
+
+    const card = document.createElement('div');
+    card.style.cssText = [
+      'position: fixed',
+      'bottom: 24px',
+      'right: 24px',
+      'z-index: 2147483647',
+      'background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 100%)',
+      'border: 1px solid #ff4444',
+      'border-left: 4px solid #ff2222',
+      'color: #fff',
+      "font-family: 'Segoe UI', system-ui, sans-serif",
+      'font-size: 14px',
+      'padding: 14px 18px',
+      'border-radius: 8px',
+      'box-shadow: 0 8px 32px rgba(255,0,0,0.25), 0 2px 8px rgba(0,0,0,0.5)',
+      'max-width: 320px',
+      'display: flex',
+      'align-items: center',
+      'gap: 12px',
+      'animation: aw-slide-in 0.3s cubic-bezier(0.22,1,0.36,1)',
+    ].join('; ');
+
+    const icon = document.createElement('span');
+    icon.style.cssText = 'font-size: 22px; flex-shrink:0;';
+    icon.textContent = '🚨';
+
+    const body = document.createElement('div');
+    const title = document.createElement('div');
+    title.style.cssText = 'font-weight: 700; color:#ff6666; font-size:13px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px;';
+    title.textContent = 'AlertWatcher';
+
+    const message = document.createElement('div');
+    message.textContent = String(text ?? '');
+
+    body.appendChild(title);
+    body.appendChild(message);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.style.cssText = 'background:none; border:none; color:#888; cursor:pointer; font-size:18px; padding:0 0 0 8px; flex-shrink:0; line-height:1;';
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => toast.remove());
+
+    card.appendChild(icon);
+    card.appendChild(body);
+    card.appendChild(closeBtn);
+    toast.appendChild(card);
+    toast.appendChild(style);
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 8000);
   }
